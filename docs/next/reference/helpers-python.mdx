@@ -336,6 +336,10 @@ record_span_event(name: str, attrs: dict[str, Any] | None = None) -> None
 
 Recursively redact values of sensitive keys. Returns a new value.
 
+String values that are URLs lose their credentials too: the password of the
+userinfo (the whole userinfo when it has no password) and the values of query and
+fragment parameters with a sensitive name, such as the signature of a presigned URL.
+
 **Signature**
 
 ```python
@@ -354,6 +358,9 @@ redact(value: Any) -> Any
 ### redact_and_truncate
 
 Redact then serialize to JSON, optionally capped at ``max_bytes``.
+
+A value JSON cannot represent is written as its ``str()``, which is redacted too, so
+an object whose string form is a URL loses its credentials like the string would.
 
 **Signature**
 

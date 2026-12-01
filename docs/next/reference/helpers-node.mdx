@@ -409,7 +409,11 @@ recordSpanEvent(name: string, attrs?: Attributes) => void
 
 ### redact
 
-Recursively redact values of sensitive keys. Returns a new value.
+Recursively redact values of sensitive keys, and the credentials in string
+values that are URLs: the password of the userinfo (the whole userinfo when
+it has no password) and the values of query and fragment parameters with a
+sensitive name, such as the signature of a presigned URL.
+Returns a new value.
 
 **Signature**
 
@@ -428,7 +432,9 @@ redact(value: unknown) => unknown
 
 ### redactAndTruncate
 
-Redact then serialize to JSON, optionally capped at `maxBytes`.
+Redact then serialize to JSON, optionally capped at `maxBytes`. The
+serialized result is redacted too, so a value that becomes a URL string or
+an object only when it is serialized (`toJSON`) is covered.
 
 **Signature**
 
